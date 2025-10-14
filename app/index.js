@@ -1,18 +1,17 @@
 import express from 'express'
 import router from './routes/api.js'
 import morgan from 'morgan'
-import { readFileSync } from 'fs'
 import sequelize from './database/database.js'
+import dotenvFlow from 'dotenv-flow'
+
+dotenvFlow.config()
 
 await sequelize.sync({
   alter: false
 })
 
-const fileUrl = new URL('../config/default.json', import.meta.url)
-const config = JSON.parse(readFileSync(fileUrl, 'utf-8'))
-
 const app = express()
-const PORT = config.app.port || 8000
+const PORT = process.env.APP_PORT || 8000
 
 app.use(morgan('tiny'))
 app.use(express.json())
